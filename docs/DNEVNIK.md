@@ -136,3 +136,10 @@ commit: 84e3f53
 - Svaki čvor ima kopiju cijele memorije ugovora i svatko je može pročitati s `getStorage`, pa `private` samo skriva varijablu od drugih ugovora, a ne od ljudi te bi time lozinka, kod za popust ili osobni podatak bili javno dostupni
 
 commit: 919e6b9
+
+## Ispravak vježbe 1 i vježbe 4
+
+- T1 - Popunjen AGENTS.md (naziv projekta i osnovne informacije)
+- T4 - ispravljeno na 16 testova te svi prolaze, bilo je 49 jer sam koristio prvi put za testiranje .ts datoteku a ne .js, kada sam izbrisao .ts datoteku nisam ponovio testiranje te sad vidim da ima 16 testova, tj. sada ima 18 nakon vježbe 5
+
+commit: fa75652
