@@ -85,7 +85,7 @@ commit: 508801c
   ..."); - za neuspješne kriterije koristi revertedWith s točnom porukom iz ugovora; - za događaje koristi emit(...).withArgs(...); - svaki test sam priprema stanje u beforeEach, bez ovisnosti o drugim
   testovima; - ne mijenjaj ugovor; ako kriterij nije moguće testirati, napiši to kao
   komentar."
-- Testova: 49, prolazi: 49
+- Testova: 16, prolazi: 16
 - Greška AI-ja koju sam uočio: Ovaj put je sve napravio ispravno nakon promptanja, nije radio greske
 - Mutacijska provjera: maknuo sam require "require(msg.sender == owner(), "Samo vlasnik");", pao je test "K9a, K15, K9b"
 
