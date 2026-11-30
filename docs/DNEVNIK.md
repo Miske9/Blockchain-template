@@ -124,6 +124,8 @@ commit: 36ac1be
 
 - Popravak ugovora: nije potreban
 
+commit: 84e3f53
+
 ## Vježba 5: na Blockchainu nema tajni
 
 - Prepoznati slotovi:
@@ -132,3 +134,5 @@ commit: 36ac1be
   - slot 4 je simbol "HBOD"
 
 - Svaki čvor ima kopiju cijele memorije ugovora i svatko je može pročitati s `getStorage`, pa `private` samo skriva varijablu od drugih ugovora, a ne od ljudi te bi time lozinka, kod za popust ili osobni podatak bili javno dostupni
+
+commit: 919e6b9
