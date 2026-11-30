@@ -110,3 +110,16 @@ commit za hardhat projekt: 0e474cd
   Ugovor bi nestao, jer je to lokalno i lokalni Hardhat lanac postoji samo dok node radi.
 
 commit: 36ac1be
+
+## Vježba 5: sigurnosni pregled
+
+- Usporedba s Dijelom 1: ja sam uočio problem gubitka ključa i prijenosa salda u novi ugovor (P10), koji AI nije naveo kao nalaz, a AI je našao zaobilaženje zabrane samododjele preko druge adrese ili dogovora administratora (N2) i potvrdio da osim blokiranih nema drugih naslijeđenih funkcija za prijenos
+- Napadački testovi: nijedan nalaz nije prihvaćen, pa su napisani S1 i S2 koji potvrđuju da se zaštita drži.
+- Test
+  Sigurnost
+  ✔ S1: tko nije vlasnik ne moze pozvati funkcije vlasnika
+  ✔ S2: polaznik ne moze prenijeti bodove suprotnoSPEC-u
+
+  18 passing (138ms)
+
+- Popravak ugovora: nije potreban
