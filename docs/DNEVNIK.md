@@ -123,3 +123,12 @@ commit: 36ac1be
   18 passing (138ms)
 
 - Popravak ugovora: nije potreban
+
+## Vježba 5: na Blockchainu nema tajni
+
+- Prepoznati slotovi:
+
+  - slot 3 je naziv "Harmonika bodovi" (ASCII 4861726d6f6e696b6120626f646f7669)
+  - slot 4 je simbol "HBOD"
+
+- Svaki čvor ima kopiju cijele memorije ugovora i svatko je može pročitati s `getStorage`, pa `private` samo skriva varijablu od drugih ugovora, a ne od ljudi te bi time lozinka, kod za popust ili osobni podatak bili javno dostupni
