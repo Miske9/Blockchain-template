@@ -143,3 +143,21 @@ commit: 919e6b9
 - T4 - ispravljeno na 16 testova te svi prolaze, bilo je 49 jer sam koristio prvi put za testiranje .ts datoteku a ne .js, kada sam izbrisao .ts datoteku nisam ponovio testiranje te sad vidim da ima 16 testova, tj. sada ima 18 nakon vježbe 5
 
 commit: fa75652
+
+## Vježba 6: objava na Sepoliji
+
+| Polje na Etherscanu | Što znači                                                        | Moja vrijednost                                                 |
+| ------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------- |
+| Status              | Uspjela ili pala                                                 | Success (uspjela)                                               |
+| Block               | U kojem je bloku i koliko potvrda ima                            | 12263677, 111 potvrda                                           |
+| From                | Moj razvojni račun                                               | `0xC45866fdd4d3A912fD9A1Ca2e07d7440572174aa`                    |
+| To                  | Contract Creation i adresa novog ugovora: objava nema primatelja | Contract Creation, `0x9D994dd1576500E7D9c62AC11890a892126E4366` |
+| Value               | 0 ETH: objava ne šalje novac                                     | 0 ETH                                                           |
+| Gas Used            | Koliko je posla mreža napravila                                  | 11907029                                                        |
+| Gas Price           | Cijena jedne jedinice gasa u tom trenutku (Gwei)                 | 0.00000113 Gwei                                                 |
+| Transaction Fee     | Gas Used × Gas Price, ono što sam platio                         | 0.00000001345494277 ETH                                         |
+
+- Transakcija objave: [0x8ba2be2b649ba324c6333aadaf3b04ee9f5b8cfa9477a87c072ad9cbe9111b08](https://sepolia.etherscan.io/tx/0x8ba2be2b649ba324c6333aadaf3b04ee9f5b8cfa9477a87c072ad9cbe9111b08), blok 12263677, gas 11907029, naknada 0.00000001345494277 ETH
+- Gas lokalno (Vježba 4): 1720799. Gas na Sepoliji: 11907029. Zašto su isti ili različiti: Različiti su, iako je objavljen isti bytecode. Posao koda je isti, ali je tablica cijena gasa drugačija.
+- Događaji u transakciji dodjele: `Transfer(0x0000000000000000000000000000000000000000, 0x3F8F707036864797643dC3b82014E96A5BEB310C, 10)` i `BodoviDodijeljeni(0xC45866fdd4d3A912fD9A1Ca2e07d7440572174aa, 0x3F8F707036864797643dC3b82014E96A5BEB310C, 10)`. Moj ugovor nema razlog dodjele u događaju.
+- Greška ili prijedlog AI-ja koji sam odbio: predložio mi je: `RPC URL nije tajna poput privatnog ključa, ali ga je dobro držati u konfiguraciji projekta, a ne nepotrebno objavljivati`
