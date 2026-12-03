@@ -161,3 +161,6 @@ commit: fa75652
 - Gas lokalno (Vježba 4): 1720799. Gas na Sepoliji: 11907029. Zašto su isti ili različiti: Različiti su, iako je objavljen isti bytecode. Posao koda je isti, ali je tablica cijena gasa drugačija.
 - Događaji u transakciji dodjele: `Transfer(0x0000000000000000000000000000000000000000, 0x3F8F707036864797643dC3b82014E96A5BEB310C, 10)` i `BodoviDodijeljeni(0xC45866fdd4d3A912fD9A1Ca2e07d7440572174aa, 0x3F8F707036864797643dC3b82014E96A5BEB310C, 10)`. Moj ugovor nema razlog dodjele u događaju.
 - Greška ili prijedlog AI-ja koji sam odbio: predložio mi je: `RPC URL nije tajna poput privatnog ključa, ali ga je dobro držati u konfiguraciji projekta, a ne nepotrebno objavljivati`
+
+commit1 broj: 5394909
+commit2 broj: 1742d9b
