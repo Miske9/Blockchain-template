@@ -164,3 +164,28 @@ commit: fa75652
 
 commit1 broj: 5394909
 commit2 broj: 1742d9b
+
+## Vježba 7: Web sučelje: novčanik i čitanje
+
+- Točni podaci:
+
+  - Mreza: sepolia | chainId: 11155111
+    Zapisano: /Users/matijamisan/Documents/FIPU/5Godina/Blockchain/app/Blockchain-template/frontend/src/ugovori/HarmonikaUgovor.json
+    adresa: 0x9D994dd1576500E7D9c62AC11890a892126E4366
+    chainId: 11155111
+    blokObjave: 12263677
+    abi: 36 stavki
+
+- Pogrešna adresa:
+
+  - Mreza: sepolia | chainId: 11155111
+    An unexpected error occurred:
+
+    Error: Transakcija objave 0x8ba2be2b649ba324c6333aadaf3b04ee9f5b8cfa9477a87c072ad9cbe9111b08 ne postoji na mrezi "sepolia" (ili RPC cvor ne cuva stare transakcije).
+
+- Bez "--network sepolia"
+
+  - Mreza: default | chainId: 31337
+    An unexpected error occurred:
+
+    Error: Na adresi 0x9D994dd1576500E7D9c62AC11890a892126E4366 nema ugovora na mrezi "default" (chainId 31337). Provjeri adresu i pokreni s --network sepolia.
