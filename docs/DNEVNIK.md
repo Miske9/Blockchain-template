@@ -189,3 +189,31 @@ commit2 broj: 1742d9b
     An unexpected error occurred:
 
     Error: Na adresi 0x9D994dd1576500E7D9c62AC11890a892126E4366 nema ugovora na mrezi "default" (chainId 31337). Provjeri adresu i pokreni s --network sepolia.
+
+### Funkcije u blockchain.js
+
+- `prviRacun(racuni)`: uzima prvi račun s popisa i pretvara ga u adresu s velikim i malim slovima (checksum), ili vraća prazan string.
+- `imaMetaMask()`: provjerava postoji li `window.ethereum`, tj. je li MetaMask instaliran.
+- `dohvatiProvider()`: pri prvom pozivu napravi `BrowserProvider` nad MetaMaskom i sprema ga u običnu varijablu, a kasnije vraća isti.
+- `zaboraviProvider()`: briše spremljeni provider da se nakon promjene mreže napravi novi.
+- `ugovorZaCitanje()`: vraća ugovor s adresom i ABI-jem iz JSON-a, spojen na provider bez signera, pa može samo čitati.
+- `zatraziRacun()`: otvara MetaMask prozor i traži dopuštenje da sučelje vidi moju adresu.
+- `procitajRacun()`: vraća već odobreni račun bez otvaranja prozora.
+- `procitajChainId()`: vraća chainId mreže na kojoj je MetaMask.
+- `slusajPromjene(...)`: kad promijenim račun ili mrežu u MetaMasku, javlja to storeu, a kod promjene mreže prvo zaboravi stari provider.
+
+### Čitanje s lanca: tri scenarija
+
+- Pogrešna mreža: za stranicu `localhost:5173` u MetaMasku sam odabrao drugu mrežu (Monad Testnet). Sučelje je pokazalo poruku „Pogrešna mreža (chainId 10143). Prebaci MetaMask na Sepoliju (chainId 11155111).", bez salda i uloge.
+- Administrator: razvojni račun prikazan je kao Administrator sa saldom 0 HBOD, što je ispravno jer administrator ne može sam sebi dodijeliti bodove.
+- Drugi račun: kad sam u MetaMasku prešao na račun, uloga i saldo promijenili su se sami, bez osvježavanja stranice
+
+### Zapis
+
+- Što je AI napisao krivo ili zastarjelo i kako sam to našao:
+  - U prvoj verziji store je sam pozivao `window.ethereum`, a `blockchain.js` nije uzimao blok objave iz JSON-a. Našao sam to kad sam raspored usporedio s opisom „svaka datoteka ima jedan posao".
+  - Povijest dodjela čitala je događaje jednim upitom od bloka objave do zadnjeg bloka, pa je MetaMaskov RPC čvor odbio upit („could not coalesce error"). Našao sam to u sučelju; sada se čita u dijelovima od 5000 blokova, a greška povijesti ne skriva saldo.
+- Pogrešna mreža: što sučelje pokaže: „Pogrešna mreža (chainId 10143). Prebaci MetaMask na Sepoliju (chainId 11155111).", crvena oznaka mreže i nema salda, uloge ni tablice.
+- Saldo u sučelju: 10 HBOD (račun polaznik), 0 HBOD (razvojni račun). Saldo na Blockscoutu: `balanceOf` vraća 10 i 0.
+- Broj dodjela u tablici: 1. Na Etherscanu: 1 događaj `BodoviDodijeljeni`
+- Zašto čitanje salda ne otvara MetaMask: čitanje (`balanceOf`) je `view` poziv koji ništa ne mijenja na lancu, pa ne treba potpis ni gas; ugovor za čitanje napravljen je s providerom, bez signera. MetaMask se otvara samo kod spajanja (dopuštenje da sučelje vidi adresu) i kod transakcija.
