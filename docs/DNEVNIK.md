@@ -217,3 +217,6 @@ commit2 broj: 1742d9b
 - Saldo u sučelju: 10 HBOD (račun polaznik), 0 HBOD (razvojni račun). Saldo na Blockscoutu: `balanceOf` vraća 10 i 0.
 - Broj dodjela u tablici: 1. Na Etherscanu: 1 događaj `BodoviDodijeljeni`
 - Zašto čitanje salda ne otvara MetaMask: čitanje (`balanceOf`) je `view` poziv koji ništa ne mijenja na lancu, pa ne treba potpis ni gas; ugovor za čitanje napravljen je s providerom, bez signera. MetaMask se otvara samo kod spajanja (dopuštenje da sučelje vidi adresu) i kod transakcija.
+
+broj commita 1: b2646ca
+broj commita 2: dfb6654
